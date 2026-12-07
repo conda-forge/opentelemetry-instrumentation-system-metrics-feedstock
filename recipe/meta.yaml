@@ -1,5 +1,5 @@
 {% set name = "opentelemetry-instrumentation-system-metrics" %}
-{% set version = "0.66b3" %}
+{% set version = "0.67b1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/opentelemetry_instrumentation_system_metrics-{{ version }}.tar.gz
-  sha256: 58fd7b915d6c12ab643b1575df64429e0b267fd266bccaa074fffaaef744ce61
+  sha256: 68345bd05429584c0011939c1a6df66685633cbac2ba0764b52a7565202b7baa
 
 build:
   noarch: python
@@ -20,17 +20,15 @@ requirements:
     - hatchling
     - pip
   run:
-    - opentelemetry-semantic-conventions ==0.66b3
+    - opentelemetry-semantic-conventions =={{ version }}
     - python >={{ python_min }}
-    - opentelemetry-instrumentation ==0.66b3
+    - opentelemetry-instrumentation =={{ version }}
     - opentelemetry-api ~=1.11
-    - opentelemetry-sdk >=1.25,<2.0
-    - psutil >=5
-    # - opentelemetry-semantic-conventions ==0.63b0
+    - psutil >=5.9.0,<8
 
 test:
   imports:
-    - opentelemetry.metrics
+    - opentelemetry.instrumentation.system_metrics
   commands:
     - pip check
   requires:
